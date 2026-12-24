@@ -248,11 +248,11 @@ function main() {
         fs.existsSync(path.join(skillsDir, name, "SKILL.md"))
       )
       assert.ok(
-        skillDirsWithManifest.length >= 100,
-        `skills/ must contain at least 100 subdirectories with a SKILL.md for Pi's Agent Skills implementation — found ${skillDirsWithManifest.length}`
+        skillDirsWithManifest.length >= 50,
+        `skills/ must contain at least 50 subdirectories with a SKILL.md for Pi's Agent Skills implementation — found ${skillDirsWithManifest.length}`
       )
 
-      const sampleSkillPath = path.join(skillsDir, "frontend-patterns", "SKILL.md")
+      const sampleSkillPath = path.join(skillsDir, "python-patterns", "SKILL.md")
       const sampleSkill = fs.readFileSync(sampleSkillPath, "utf8")
       const sampleFrontmatter = extractFrontmatter(sampleSkill)
       assert.ok(

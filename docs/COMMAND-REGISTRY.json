@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "totalCommands": 99,
+  "totalCommands": 57,
   "commands": [
     {
       "command": "aside",
@@ -10,15 +10,6 @@
       "allAgents": [],
       "skills": [],
       "path": "commands/aside.md"
-    },
-    {
-      "command": "astra-review",
-      "description": "Send Claude-written code to GPT-6-Astra (ChatGPT, via Codex CLI) for an independent cross-provider review, then fix what it finds.",
-      "type": "orchestration",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/astra-review.md"
     },
     {
       "command": "auto-update",
@@ -66,49 +57,6 @@
       "path": "commands/cost-report.md"
     },
     {
-      "command": "cpp-build",
-      "description": "Fix C++ build errors, CMake issues, and linker problems incrementally. Invokes the cpp-build-resolver agent for minimal, surgical fixes.",
-      "type": "testing",
-      "primaryAgents": [
-        "cpp-build-resolver"
-      ],
-      "allAgents": [
-        "cpp-build-resolver"
-      ],
-      "skills": [
-        "cpp-coding-standards"
-      ],
-      "path": "commands/cpp-build.md"
-    },
-    {
-      "command": "cpp-review",
-      "description": "Comprehensive C++ code review for memory safety, modern C++ idioms, concurrency, and security. Invokes the cpp-reviewer agent.",
-      "type": "testing",
-      "primaryAgents": [
-        "cpp-reviewer"
-      ],
-      "allAgents": [
-        "cpp-reviewer"
-      ],
-      "skills": [
-        "cpp-coding-standards",
-        "cpp-testing"
-      ],
-      "path": "commands/cpp-review.md"
-    },
-    {
-      "command": "cpp-test",
-      "description": "Enforce TDD workflow for C++. Write GoogleTest tests first, then implement. Verify coverage with gcov/lcov.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [
-        "cpp-testing",
-        "tdd-workflow"
-      ],
-      "path": "commands/cpp-test.md"
-    },
-    {
       "command": "ecc-guide",
       "description": "Navigate ECC's current agents, skills, commands, hooks, install profiles, and docs from the live repository surface. This is the slash-command entrypoint for that navigation; the ecc-guide skill covers the same map for on-demand use in conversation.",
       "type": "review",
@@ -119,72 +67,6 @@
         "security-scan"
       ],
       "path": "commands/ecc-guide.md"
-    },
-    {
-      "command": "epic-claim",
-      "description": "Claim an epic issue, stamp coordination state, and sync local ownership.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [
-        "orch-add-feature",
-        "orch-change-feature"
-      ],
-      "path": "commands/epic-claim.md"
-    },
-    {
-      "command": "epic-decompose",
-      "description": "Break an epic into task children without creating task branches.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/epic-decompose.md"
-    },
-    {
-      "command": "epic-publish",
-      "description": "Publish a validated epic update back to the issue and local cache.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/epic-publish.md"
-    },
-    {
-      "command": "epic-review",
-      "description": "Mark epic review requested, approved, or changes requested.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/epic-review.md"
-    },
-    {
-      "command": "epic-sync",
-      "description": "Sync epic issue bodies, labels, and local coordination snapshots from GitHub.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/epic-sync.md"
-    },
-    {
-      "command": "epic-unblock",
-      "description": "Sweep blocked epic issues and move coordination state to ready when dependencies are closed. Does not reopen GitHub issues.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/epic-unblock.md"
-    },
-    {
-      "command": "epic-validate",
-      "description": "Check epic dependencies and record the result in coordination state.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/epic-validate.md"
     },
     {
       "command": "evolve",
@@ -198,15 +80,6 @@
       "path": "commands/evolve.md"
     },
     {
-      "command": "fastapi-review",
-      "description": "Review a FastAPI application for architecture, async correctness, dependency injection, Pydantic schemas, security, performance, and testability.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/fastapi-review.md"
-    },
-    {
       "command": "feature-dev",
       "description": "Guided feature development with codebase understanding and architecture focus",
       "type": "testing",
@@ -214,123 +87,6 @@
       "allAgents": [],
       "skills": [],
       "path": "commands/feature-dev.md"
-    },
-    {
-      "command": "flutter-build",
-      "description": "Fix Dart analyzer errors and Flutter build failures incrementally. Invokes the dart-build-resolver agent for minimal, surgical fixes.",
-      "type": "testing",
-      "primaryAgents": [
-        "dart-build-resolver"
-      ],
-      "allAgents": [
-        "dart-build-resolver"
-      ],
-      "skills": [
-        "flutter-dart-code-review"
-      ],
-      "path": "commands/flutter-build.md"
-    },
-    {
-      "command": "flutter-review",
-      "description": "Review Flutter/Dart code for idiomatic patterns, widget best practices, state management, performance, accessibility, and security. Invokes the flutter-reviewer agent.",
-      "type": "testing",
-      "primaryAgents": [
-        "flutter-reviewer"
-      ],
-      "allAgents": [
-        "flutter-reviewer"
-      ],
-      "skills": [
-        "flutter-dart-code-review"
-      ],
-      "path": "commands/flutter-review.md"
-    },
-    {
-      "command": "flutter-test",
-      "description": "Run Flutter/Dart tests, report failures, and incrementally fix test issues. Covers unit, widget, golden, and integration tests.",
-      "type": "testing",
-      "primaryAgents": [
-        "dart-build-resolver",
-        "flutter-reviewer"
-      ],
-      "allAgents": [
-        "dart-build-resolver",
-        "flutter-reviewer"
-      ],
-      "skills": [
-        "flutter-dart-code-review"
-      ],
-      "path": "commands/flutter-test.md"
-    },
-    {
-      "command": "gan-build",
-      "description": "Run a generator/evaluator build loop for implementation tasks with bounded iterations and scoring.",
-      "type": "orchestration",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/gan-build.md"
-    },
-    {
-      "command": "gan-design",
-      "description": "Run a generator/evaluator design loop for frontend or visual work with bounded iterations and scoring.",
-      "type": "planning",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/gan-design.md"
-    },
-    {
-      "command": "go-build",
-      "description": "Fix Go build errors, go vet warnings, and linter issues incrementally. Invokes the go-build-resolver agent for minimal, surgical fixes.",
-      "type": "testing",
-      "primaryAgents": [
-        "go-build-resolver"
-      ],
-      "allAgents": [
-        "go-build-resolver"
-      ],
-      "skills": [
-        "golang-patterns"
-      ],
-      "path": "commands/go-build.md"
-    },
-    {
-      "command": "go-review",
-      "description": "Comprehensive Go code review for idiomatic patterns, concurrency safety, error handling, and security. Invokes the go-reviewer agent.",
-      "type": "testing",
-      "primaryAgents": [
-        "go-reviewer"
-      ],
-      "allAgents": [
-        "go-reviewer"
-      ],
-      "skills": [
-        "golang-patterns",
-        "golang-testing"
-      ],
-      "path": "commands/go-review.md"
-    },
-    {
-      "command": "go-test",
-      "description": "Enforce TDD workflow for Go. Write table-driven tests first, then implement. Verify 80%+ coverage with go test -cover.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [
-        "golang-testing",
-        "tdd-workflow"
-      ],
-      "path": "commands/go-test.md"
-    },
-    {
-      "command": "gradle-build",
-      "description": "Fix Gradle build errors for Android and KMP projects",
-      "type": "build",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/gradle-build.md"
     },
     {
       "command": "harness-audit",
@@ -421,60 +177,6 @@
       "path": "commands/issue-review.md"
     },
     {
-      "command": "jira",
-      "description": "Retrieve a Jira ticket, analyze requirements, update status, or add comments. Uses the jira-integration skill and MCP or REST API.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [
-        "jira-integration"
-      ],
-      "path": "commands/jira.md"
-    },
-    {
-      "command": "kotlin-build",
-      "description": "Fix Kotlin/Gradle build errors, compiler warnings, and dependency issues incrementally. Invokes the kotlin-build-resolver agent for minimal, surgical fixes.",
-      "type": "testing",
-      "primaryAgents": [
-        "kotlin-build-resolver"
-      ],
-      "allAgents": [
-        "kotlin-build-resolver"
-      ],
-      "skills": [
-        "kotlin-patterns"
-      ],
-      "path": "commands/kotlin-build.md"
-    },
-    {
-      "command": "kotlin-review",
-      "description": "Comprehensive Kotlin code review for idiomatic patterns, null safety, coroutine safety, and security. Invokes the kotlin-reviewer agent.",
-      "type": "testing",
-      "primaryAgents": [
-        "kotlin-reviewer"
-      ],
-      "allAgents": [
-        "kotlin-reviewer"
-      ],
-      "skills": [
-        "kotlin-patterns",
-        "kotlin-testing"
-      ],
-      "path": "commands/kotlin-review.md"
-    },
-    {
-      "command": "kotlin-test",
-      "description": "Enforce TDD workflow for Kotlin. Write Kotest tests first, then implement. Verify 80%+ coverage with Kover.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [
-        "kotlin-testing",
-        "tdd-workflow"
-      ],
-      "path": "commands/kotlin-test.md"
-    },
-    {
       "command": "learn-eval",
       "description": "Extract reusable patterns from the session, self-evaluate quality before saving, and determine the right save location (Global vs Project).",
       "type": "testing",
@@ -494,7 +196,7 @@
     },
     {
       "command": "loop-start",
-      "description": "Prepare a managed autonomous loop pattern with safety defaults and explicit stop conditions, then print the commands to launch and monitor it. Use to set up sequential, continuous-pr, rfc-dag, or infinite loop patterns with safety gates before starting one; the continuous-agent-loop skill covers the same pattern selection and quality-gate guidance for in-conversation use (supersedes the deprecated autonomous-loops skill).",
+      "description": "Prepare a managed autonomous loop pattern with safety defaults and explicit stop conditions, then print the commands to launch and monitor it. Use to set up sequential, continuous-pr, rfc-dag, or infinite loop patterns with safety gates before starting one. The loop-design-check skill reviews a loop design for failure modes before you start one.",
       "type": "testing",
       "primaryAgents": [],
       "allAgents": [],
@@ -511,17 +213,6 @@
       "path": "commands/loop-status.md"
     },
     {
-      "command": "marketing-campaign",
-      "description": "Plan and execute a full marketing campaign. Accepts a product brief and returns positioning, landing page copy, email sequence, social posts, ad variants, video scripts, and a content calendar. Can also review existing copy for conversion quality. This is the slash-command entrypoint that delegates to the marketing-agent; prefer the marketing-campaign skill for the same end-to-end workflow in conversation.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [
-        "marketing-campaign"
-      ],
-      "path": "commands/marketing-campaign.md"
-    },
-    {
       "command": "model-route",
       "description": "Recommend the best model tier for the current task based on complexity, risk, and budget.",
       "type": "review",
@@ -529,53 +220,6 @@
       "allAgents": [],
       "skills": [],
       "path": "commands/model-route.md"
-    },
-    {
-      "command": "multi-backend",
-      "description": "Run a backend-focused multi-model workflow for APIs, algorithms, data, and business logic.",
-      "type": "orchestration",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/multi-backend.md"
-    },
-    {
-      "command": "multi-execute",
-      "description": "Execute a multi-model implementation plan while preserving Claude as the only filesystem writer.",
-      "type": "orchestration",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/multi-execute.md"
-    },
-    {
-      "command": "multi-frontend",
-      "description": "Run a frontend-focused multi-model workflow for components, layouts, animation, and UI polish.",
-      "type": "orchestration",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/multi-frontend.md"
-    },
-    {
-      "command": "multi-plan",
-      "description": "Create a multi-model (Codex + Antigravity) implementation plan without modifying production code. Requires the external ccg-workflow runtime, not part of the base ECC install (see Prerequisite below). Use when the user explicitly wants dual-model plan drafts; for a single-model plan with no extra runtime use /plan.",
-      "type": "orchestration",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [
-        "accessibility"
-      ],
-      "path": "commands/multi-plan.md"
-    },
-    {
-      "command": "multi-workflow",
-      "description": "Run a full multi-model development workflow with research, planning, execution, optimization, and review.",
-      "type": "orchestration",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/multi-workflow.md"
     },
     {
       "command": "orch-add-feature",
@@ -587,17 +231,6 @@
         "orch-add-feature"
       ],
       "path": "commands/orch-add-feature.md"
-    },
-    {
-      "command": "orch-build-mvp",
-      "description": "Orchestrate bootstrapping a working MVP from a design/spec doc — ingest, slice, scaffold, TDD, review, gated commit (reuses the GAN harness). Wrapper for the orch-build-mvp skill.",
-      "type": "orchestration",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [
-        "orch-build-mvp"
-      ],
-      "path": "commands/orch-build-mvp.md"
     },
     {
       "command": "orch-change-feature",
@@ -669,7 +302,7 @@
     },
     {
       "command": "plan",
-      "description": "Restate requirements, assess risks, and create step-by-step implementation plan. WAIT for user CONFIRM before touching any code. Use for a single-model inline or PRD-driven implementation plan; for a dual-model (Codex/Antigravity) plan use /multi-plan, and for visual annotate-and-approve review of the resulting plan use /plan-canvas.",
+      "description": "Restate requirements, assess risks, and create step-by-step implementation plan. WAIT for user CONFIRM before touching any code. Use for a single-model inline or PRD-driven implementation plan; for visual annotate-and-approve review of the resulting plan use /plan-canvas.",
       "type": "testing",
       "primaryAgents": [
         "planner"
@@ -681,15 +314,6 @@
         "plan-canvas"
       ],
       "path": "commands/plan.md"
-    },
-    {
-      "command": "pm2",
-      "description": "Analyze a project and generate PM2 service commands for detected frontend, backend, or database services.",
-      "type": "general",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/pm2.md"
     },
     {
       "command": "pr",
@@ -815,55 +439,6 @@
       "path": "commands/quality-gate.md"
     },
     {
-      "command": "react-build",
-      "description": "Fix React build failures (Vite, webpack, Next.js, CRA, Parcel, esbuild, Bun) incrementally — JSX/TSX compile errors, hydration mismatches, server/client component boundary failures, missing types. Invokes the react-build-resolver agent for minimal, surgical fixes.",
-      "type": "testing",
-      "primaryAgents": [
-        "react-build-resolver"
-      ],
-      "allAgents": [
-        "react-build-resolver"
-      ],
-      "skills": [
-        "frontend-patterns",
-        "react-patterns"
-      ],
-      "path": "commands/react-build.md"
-    },
-    {
-      "command": "react-review",
-      "description": "Comprehensive React/JSX code review for hook correctness, render performance, server/client component boundaries, accessibility, and React-specific security. Invokes the react-reviewer agent (and typescript-reviewer alongside on TSX/JSX changes).",
-      "type": "testing",
-      "primaryAgents": [
-        "react-reviewer",
-        "typescript-reviewer"
-      ],
-      "allAgents": [
-        "react-reviewer",
-        "typescript-reviewer"
-      ],
-      "skills": [
-        "accessibility",
-        "react-patterns",
-        "react-testing"
-      ],
-      "path": "commands/react-review.md"
-    },
-    {
-      "command": "react-test",
-      "description": "Enforce TDD workflow for React. Write React Testing Library tests first (behavior-focused, accessibility-first), then implement components. Detects Vitest or Jest and verifies coverage targets.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [
-        "accessibility",
-        "e2e-testing",
-        "react-testing",
-        "tdd-workflow"
-      ],
-      "path": "commands/react-test.md"
-    },
-    {
       "command": "refactor-clean",
       "description": "Safely identify and remove dead code with verification after each change.",
       "type": "testing",
@@ -889,49 +464,6 @@
       "allAgents": [],
       "skills": [],
       "path": "commands/review-pr.md"
-    },
-    {
-      "command": "rust-build",
-      "description": "Fix Rust build errors, borrow checker issues, and dependency problems incrementally. Invokes the rust-build-resolver agent for minimal, surgical fixes.",
-      "type": "testing",
-      "primaryAgents": [
-        "rust-build-resolver"
-      ],
-      "allAgents": [
-        "rust-build-resolver"
-      ],
-      "skills": [
-        "rust-patterns"
-      ],
-      "path": "commands/rust-build.md"
-    },
-    {
-      "command": "rust-review",
-      "description": "Comprehensive Rust code review for ownership, lifetimes, error handling, unsafe usage, and idiomatic patterns. Invokes the rust-reviewer agent.",
-      "type": "testing",
-      "primaryAgents": [
-        "rust-reviewer"
-      ],
-      "allAgents": [
-        "rust-reviewer"
-      ],
-      "skills": [
-        "rust-patterns",
-        "rust-testing"
-      ],
-      "path": "commands/rust-review.md"
-    },
-    {
-      "command": "rust-test",
-      "description": "Enforce TDD workflow for Rust. Write tests first, then implement. Verify 80%+ coverage with cargo-llvm-cov.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [
-        "rust-patterns",
-        "rust-testing"
-      ],
-      "path": "commands/rust-test.md"
     },
     {
       "command": "santa-loop",
@@ -974,15 +506,6 @@
       "allAgents": [],
       "skills": [],
       "path": "commands/sessions.md"
-    },
-    {
-      "command": "setup-pm",
-      "description": "Configure your preferred package manager (npm/pnpm/yarn/bun)",
-      "type": "build",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/setup-pm.md"
     },
     {
       "command": "skill-create",
@@ -1034,18 +557,6 @@
       "path": "commands/token-card.md"
     },
     {
-      "command": "ui-canvas",
-      "description": "Preview a UI component mockup in the browser UI Canvas where the user hand-edits it (move, resize, text, delete, restyle), tests it across viewports, chats with you, and clicks Save and Finish; you then build the exported design for real. Thin entrypoint over the ui-canvas skill.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [
-        "plan-canvas",
-        "ui-canvas"
-      ],
-      "path": "commands/ui-canvas.md"
-    },
-    {
       "command": "update-codemaps",
       "description": "Scan project structure and generate token-lean architecture codemaps.",
       "type": "planning",
@@ -1062,74 +573,28 @@
       "allAgents": [],
       "skills": [],
       "path": "commands/update-docs.md"
-    },
-    {
-      "command": "vue-review",
-      "description": "Comprehensive Vue.js code review for Composition API correctness, reactivity, composable patterns, template security, accessibility, and Vue-specific performance. Invokes the vue-reviewer agent (and typescript-reviewer alongside on .vue/.ts changes).",
-      "type": "testing",
-      "primaryAgents": [
-        "typescript-reviewer",
-        "vue-reviewer"
-      ],
-      "allAgents": [
-        "typescript-reviewer",
-        "vue-reviewer"
-      ],
-      "skills": [
-        "vue-patterns"
-      ],
-      "path": "commands/vue-review.md"
     }
   ],
   "statistics": {
     "byType": {
-      "build": 2,
-      "general": 8,
-      "orchestration": 12,
-      "planning": 2,
+      "general": 7,
+      "orchestration": 4,
+      "planning": 1,
       "refactoring": 1,
       "review": 13,
-      "testing": 61
+      "testing": 31
     },
     "topAgents": [
       {
-        "agent": "dart-build-resolver",
-        "count": 2
-      },
-      {
-        "agent": "flutter-reviewer",
-        "count": 2
-      },
-      {
-        "agent": "typescript-reviewer",
-        "count": 2
-      },
-      {
-        "agent": "cpp-build-resolver",
-        "count": 1
-      },
-      {
-        "agent": "cpp-reviewer",
-        "count": 1
-      },
-      {
-        "agent": "go-build-resolver",
-        "count": 1
-      },
-      {
-        "agent": "go-reviewer",
-        "count": 1
-      },
-      {
-        "agent": "kotlin-build-resolver",
-        "count": 1
-      },
-      {
-        "agent": "kotlin-reviewer",
-        "count": 1
-      },
-      {
         "agent": "planner",
+        "count": 1
+      },
+      {
+        "agent": "python-reviewer",
+        "count": 1
+      },
+      {
+        "agent": "security-reviewer",
         "count": 1
       }
     ],
@@ -1140,22 +605,10 @@
       },
       {
         "skill": "orch-add-feature",
-        "count": 4
-      },
-      {
-        "skill": "orch-change-feature",
-        "count": 4
-      },
-      {
-        "skill": "tdd-workflow",
-        "count": 4
-      },
-      {
-        "skill": "accessibility",
         "count": 3
       },
       {
-        "skill": "flutter-dart-code-review",
+        "skill": "orch-change-feature",
         "count": 3
       },
       {
@@ -1163,16 +616,28 @@
         "count": 3
       },
       {
-        "skill": "plan-canvas",
-        "count": 3
-      },
-      {
-        "skill": "rust-patterns",
-        "count": 3
-      },
-      {
-        "skill": "cpp-coding-standards",
+        "skill": "ecc-guide",
         "count": 2
+      },
+      {
+        "skill": "plan-canvas",
+        "count": 2
+      },
+      {
+        "skill": "security-scan",
+        "count": 2
+      },
+      {
+        "skill": "github-ops",
+        "count": 1
+      },
+      {
+        "skill": "issue-review",
+        "count": 1
+      },
+      {
+        "skill": "orch-refine-code",
+        "count": 1
       }
     ]
   }

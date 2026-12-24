@@ -1,6 +1,6 @@
 ---
 name: orch-pipeline
-description: Shared orchestration engine behind the orch-* skill family — the gated Research-Plan-TDD-Review-Commit pipeline, size classifier, agent and command map, and two human gates (plan approval, commit confirmation) that orch-* operation skills delegate to. Use indirectly via orch-add-feature, orch-fix-defect, orch-change-feature, orch-refine-code, or orch-build-mvp; read directly only when adding an orch operation or tuning shared phases.
+description: Shared orchestration engine behind the orch-* skill family — the gated Research-Plan-TDD-Review-Commit pipeline, size classifier, agent and command map, and two human gates (plan approval, commit confirmation) that orch-* operation skills delegate to. Use indirectly via orch-add-feature, orch-fix-defect, orch-change-feature, or orch-refine-code; read directly only when adding an orch operation or tuning shared phases.
 metadata:
   origin: ECC
 ---
@@ -28,11 +28,10 @@ each phase to an existing ECC agent or command. This file is that pipeline.
 | `orch-change-feature` | tweak | works, but desired behavior differs | amend existing behavior *and its tests* |
 | `orch-fix-defect` | fix | broken; behavior is wrong | reproduce as a failing test, then fix |
 | `orch-refine-code` | refactor | behavior stays, structure improves | restructure while keeping tests green |
-| `orch-build-mvp` | mvp | bootstrap from a design/spec doc | ingest doc → vertical slices |
 
 > These wrappers **compose** existing ECC commands rather than replace them:
-> `/feature-dev`, `/plan`, `/code-review`, `/build-fix`, `/refactor-clean`, and
-> `/gan-build`, plus the `tdd-workflow` skill. The orch-* family adds the shared
+> `/feature-dev`, `/plan`, `/code-review`, `/build-fix`, and `/refactor-clean`,
+> plus the `tdd-workflow` skill. The orch-* family adds the shared
 > size classifier and the two gates
 > on top of them, so one umbrella covers all five operations consistently.
 
@@ -57,15 +56,13 @@ contract is **at least** standard, regardless of file count.
 
 Each phase delegates — it does not do the work inline.
 
-- **0. Intake** — restate the request. For `orch-build-mvp`, read the spec/design
-  doc and extract scope, locked decisions, and a feature list.
+- **0. Intake** — restate the request.
 - **1. Research & Reuse** — per `rules/common/development-workflow.md`: `gh search repos` /
   `gh search code`, then Context7 / vendor docs, then package registries, then
   Exa. Prefer adopting a proven implementation over net-new code.
 - **2. Plan** — delegate to the `planner` agent (or `architect` /
   `code-architect` for structural decisions). Output a `task_list` ordered as
   thin vertical slices. → **GATE 1.**
-- **3. Scaffold** — `orch-build-mvp` only: stand up the first end-to-end slice.
 - **4. Implement (TDD)** — drive each task through the `tdd-guide` agent (or the `tdd-workflow` skill):
   red → green → refactor. Honor the operation's first-move rule.
 - **5. Review** — `code-reviewer` agent / `/code-review`. Add `security-reviewer`
@@ -91,9 +88,8 @@ Everything between the gates flows without stopping.
 | Intake / understand | `code-explorer` | trace existing paths before a tweak, fix, or refactor |
 | Plan | `planner` | `architect`, `code-architect` for structural calls |
 | Implement | `tdd-guide` (or `tdd-workflow` skill) | `build-error-resolver` / `/build-fix` on build breaks |
-| Review | `code-reviewer` / `/code-review` | language reviewer (`python-reviewer`, `typescript-reviewer`, …) |
+| Review | `code-reviewer` / `/code-review` | language reviewer (`python-reviewer`, …) |
 | Security | `security-reviewer` | — |
-| MVP inner loop | `/gan-build "<brief>" --skip-planner` | drives `gan-generator` → `gan-evaluator`; tune `--max-iterations` / `--pass-threshold` |
 
 Match the language reviewer to the repo (see the repo's own `CLAUDE.md`).
 

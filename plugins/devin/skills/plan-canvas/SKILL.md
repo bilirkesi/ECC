@@ -145,8 +145,7 @@ mirror at `ECC_PLAN_CANVAS_MERMAID_URL` for air-gapped use.
 
 - Markdown artifacts render in ECC's plan template (including Mermaid blocks);
   `.html` artifacts render as-is with the annotation layer injected. For HTML
-  authoring guidance use the `frontend-design-direction` and `artifact-design`
-  skills.
+  authoring guidance use the `artifact-design` skill when it is available.
 - Edit the artifact file to revise — the canvas live-reloads on save. Never
   re-run `open` to refresh.
 - `{"status": "ended", "endedBy": "user"}` (or `sessionEnded: true` on a
