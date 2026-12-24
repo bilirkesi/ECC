@@ -80,14 +80,6 @@ const commandCases = [
   ['.opencode/commands/harness-audit.md', 'harness-audit', ['repo', '--format', 'json']],
   ['docs/ja-JP/commands/harness-audit.md', 'harness-audit', ['repo', '--format', 'json']],
   ['docs/zh-CN/commands/harness-audit.md', 'harness-audit', ['repo', '--format', 'json']],
-  ...['claim', 'decompose', 'publish', 'review', 'sync', 'unblock', 'validate'].map(action => {
-    const args = [action];
-    if (action !== 'sync' && action !== 'unblock') args.push('7');
-    args.push('--repo', 'example/project');
-    if (action === 'claim') args.push('--actor', 'tester');
-    if (action === 'review') args.push('--review', 'approved');
-    return [`commands/epic-${action}.md`, 'github-coordination', args];
-  }),
 ];
 
 test('command locator converts drive-root paths on WSL but not ordinary Linux', () => {
@@ -192,8 +184,7 @@ test('audit and epic command blocks run installed scripts from the current proje
         [project, { ...env, CLAUDE_CONFIG_DIR: config }, input, config],
         [checkout, { ...env, CLAUDE_PLUGIN_ROOT: checkout }, input, checkout],
       ];
-      if (command === 'commands/harness-audit.md' || command === '.opencode/commands/harness-audit.md'
-          || command === 'commands/epic-claim.md') {
+      if (command === 'commands/harness-audit.md' || command === '.opencode/commands/harness-audit.md') {
         cases.push(
           [project, { ...env, CLAUDE_PLUGIN_ROOT: unknown, CLAUDE_CONFIG_DIR: config }, input, config],
           [project, { ...env, CLAUDE_CONFIG_DIR: config },

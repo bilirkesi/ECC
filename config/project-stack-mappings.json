@@ -61,10 +61,6 @@
       "rules": ["common", "typescript", "web", "react"],
       "skills": [
         "coding-standards",
-        "frontend-patterns",
-        "react-patterns",
-        "react-performance",
-        "react-testing",
         "accessibility",
         "tdd-workflow",
         "verification-loop"
@@ -90,7 +86,6 @@
       "rules": ["common", "typescript", "web"],
       "skills": [
         "coding-standards",
-        "frontend-patterns",
         "backend-patterns",
         "tdd-workflow",
         "verification-loop"
@@ -116,8 +111,6 @@
       ],
       "rules": ["common", "golang"],
       "skills": [
-        "golang-patterns",
-        "golang-testing",
         "tdd-workflow",
         "verification-loop"
       ],
@@ -170,8 +163,6 @@
       ],
       "rules": ["common", "rust"],
       "skills": [
-        "rust-patterns",
-        "rust-testing",
         "tdd-workflow",
         "verification-loop"
       ],
@@ -196,7 +187,6 @@
       ],
       "rules": ["common", "java"],
       "skills": [
-        "java-coding-standards",
         "tdd-workflow",
         "verification-loop"
       ],
@@ -221,11 +211,6 @@
       ],
       "rules": ["common", "java"],
       "skills": [
-        "springboot-patterns",
-        "springboot-tdd",
-        "springboot-verification",
-        "springboot-security",
-        "java-coding-standards",
         "tdd-workflow",
         "verification-loop"
       ],
@@ -251,9 +236,6 @@
       ],
       "rules": ["common", "kotlin"],
       "skills": [
-        "kotlin-patterns",
-        "kotlin-testing",
-        "kotlin-coroutines-flows",
         "tdd-workflow",
         "verification-loop"
       ],
@@ -279,10 +261,6 @@
       ],
       "rules": ["common", "swift"],
       "skills": [
-        "swiftui-patterns",
-        "swift-concurrency-6-2",
-        "swift-actor-persistence",
-        "swift-protocol-di-testing",
         "tdd-workflow",
         "verification-loop"
       ],
@@ -306,7 +284,6 @@
       ],
       "rules": ["common", "dart"],
       "skills": [
-        "dart-flutter-patterns",
         "tdd-workflow",
         "verification-loop"
       ],
@@ -331,10 +308,6 @@
       ],
       "rules": ["common", "php"],
       "skills": [
-        "laravel-patterns",
-        "laravel-tdd",
-        "laravel-verification",
-        "laravel-security",
         "tdd-workflow",
         "verification-loop"
       ],
@@ -359,8 +332,6 @@
       ],
       "rules": ["common"],
       "skills": [
-        "rails-patterns",
-        "rails-security",
         "tdd-workflow",
         "verification-loop"
       ],
@@ -385,8 +356,6 @@
       ],
       "rules": ["common", "csharp"],
       "skills": [
-        "dotnet-patterns",
-        "csharp-testing",
         "tdd-workflow",
         "verification-loop"
       ],
@@ -412,8 +381,6 @@
       ],
       "rules": ["common", "cpp"],
       "skills": [
-        "cpp-coding-standards",
-        "cpp-testing",
         "tdd-workflow",
         "verification-loop"
       ],
@@ -439,9 +406,6 @@
       ],
       "rules": ["common", "perl"],
       "skills": [
-        "perl-patterns",
-        "perl-testing",
-        "perl-security",
         "tdd-workflow",
         "verification-loop"
       ],
@@ -466,10 +430,6 @@
       ],
       "rules": ["common", "python"],
       "skills": [
-        "django-patterns",
-        "django-tdd",
-        "django-verification",
-        "django-security",
         "python-patterns",
         "python-testing",
         "tdd-workflow",
@@ -496,7 +456,6 @@
       ],
       "rules": ["common", "python"],
       "skills": [
-        "fastapi-patterns",
         "api-design",
         "python-patterns",
         "python-testing",
@@ -524,11 +483,6 @@
       ],
       "rules": ["common", "kotlin"],
       "skills": [
-        "android-clean-architecture",
-        "kotlin-patterns",
-        "kotlin-testing",
-        "kotlin-coroutines-flows",
-        "compose-multiplatform-patterns",
         "tdd-workflow",
         "verification-loop"
       ],

@@ -77,13 +77,6 @@ test('cross-harness architecture doc exists and names core harnesses', () => {
   }
 });
 
-test('Hermes import skill exists and declares sanitization rules', () => {
-  const source = read('skills/hermes-imports/SKILL.md');
-  assert.ok(source.includes('name: hermes-imports'));
-  assert.ok(source.includes('Sanitization Checklist'));
-  assert.ok(source.includes('Do not ship raw workspace exports'));
-});
-
 test('release docs do not contain private local workspace paths', () => {
   const offenders = [];
   for (const filePath of walkMarkdown(releaseDir)) {
@@ -156,7 +149,6 @@ test('preview pack manifest assembles release, Hermes, and publication gates', (
 
   for (const artifact of [
     'docs/HERMES-SETUP.md',
-    'skills/hermes-imports/SKILL.md',
     'docs/architecture/harness-adapter-compliance.md',
     'scripts/preview-pack-smoke.js',
     'scripts/release-approval-gate.js',

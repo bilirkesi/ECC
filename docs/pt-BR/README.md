@@ -181,7 +181,7 @@ npx ecc-universal install typescript
 /plugin list ecc@ecc
 ```
 
-**Pronto!** Você agora tem acesso a 72 agentes, 329 skills e 99 comandos.
+**Pronto!** Você agora tem acesso a 30 agentes, 84 skills e 57 comandos.
 
 ---
 
@@ -236,7 +236,7 @@ export ECC_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
 
 ```
 ECC/
-|-- agents/           # 72 subagentes especializados para delegação
+|-- agents/           # 30 subagentes especializados para delegação
 |-- skills/           # Definições de fluxo de trabalho e conhecimento de domínio
 |-- commands/         # Comandos slash para execução rápida
 |-- rules/            # Diretrizes sempre seguidas (copiar para ~/.claude/rules/)
