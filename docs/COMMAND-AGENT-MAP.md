@@ -6,18 +6,13 @@ This document lists each slash command and the primary agent(s) or skills it inv
 |---------|------------------|--------|
 | `/plan` | planner | Implementation planning before code |
 | `/plan-canvas` | — (skill: plan-canvas) | Browser review canvas for plan artifacts: annotate, chat, approve/request changes |
-| `/ui-canvas` | none (skill: ui-canvas) | Browser preview canvas for UI mockups: move, resize, edit, restyle, test viewports, Save and Finish |
 | `/tdd` | tdd-guide | Test-driven development |
 | `/code-review` | code-reviewer | Quality and security review |
 | `/issue-review` | — (skill: issue-review) | GitHub issue review: verify against the codebase, duplicates, prior fixes, severity, draft reply |
 | `/build-fix` | build-error-resolver | Fix build/type errors |
-| `/e2e` | e2e-runner | Playwright E2E tests |
 | `/refactor-clean` | refactor-cleaner | Dead code removal |
 | `/update-docs` | doc-updater | Documentation sync |
 | `/update-codemaps` | doc-updater | Codemaps / architecture docs |
-| `/go-review` | go-reviewer | Go code review |
-| `/go-test` | tdd-guide | Go TDD workflow |
-| `/go-build` | go-build-resolver | Fix Go build errors |
 | `/python-review` | python-reviewer | Python code review |
 | `/harness-audit` | — | Harness scorecard (no single agent) |
 | `/loop-start` | loop-operator | Start autonomous loop |
@@ -25,11 +20,6 @@ This document lists each slash command and the primary agent(s) or skills it inv
 | `/quality-gate` | — | Quality pipeline (hook-like) |
 | `/model-route` | — | Model recommendation (no agent) |
 | `/orchestrate` | planner, tdd-guide, code-reviewer, security-reviewer, architect | Multi-agent handoff |
-| `/multi-plan` | architect (Codex/Gemini prompts) | Multi-model planning |
-| `/multi-execute` | architect / frontend prompts | Multi-model execution |
-| `/multi-backend` | architect | Backend multi-service |
-| `/multi-frontend` | architect | Frontend multi-service |
-| `/multi-workflow` | architect | General multi-service |
 | `/learn` | — | continuous-learning skill, instincts |
 | `/learn-eval` | — | continuous-learning-v2, evaluate then save |
 | `/instinct-status` | — | continuous-learning-v2 |
@@ -45,9 +35,7 @@ This document lists each slash command and the primary agent(s) or skills it inv
 | `/eval` | — | eval-harness skill |
 | `/test-coverage` | — | Coverage analysis |
 | `/sessions` | — | Session history |
-| `/setup-pm` | — | Package manager setup script |
 | `/claw` | — | NanoClaw CLI (scripts/claw.js) |
-| `/pm2` | — | PM2 service lifecycle |
 | `/security-scan` | security-reviewer (skill) | AgentShield via security-scan skill |
 
 ## Non-Slash CLI Surfaces
@@ -61,12 +49,6 @@ This document lists each slash command and the primary agent(s) or skills it inv
 | `ecc memory read` | unified-memory / `scripts/memory.js` | Read one memory plus derived backlinks |
 | `ecc memory doctor` | unified-memory / `scripts/memory.js` | Audit malformed files, duplicate IDs, broken links, and symlinks |
 | `ecc-memory-mcp` | unified-memory / `scripts/memory-mcp.mjs` | Optional stdio MCP adapter; exposes save/search/read/doctor only |
-
-## Direct-Use Agents
-
-| Direct agent | Purpose | Scope | Notes |
-|--------------|---------|-------|-------|
-| `typescript-reviewer` | TypeScript/JavaScript code review | TypeScript/JavaScript projects | Invoke the agent directly when a review needs TS/JS-specific findings and there is no dedicated slash command yet. |
 
 ## Skills referenced by commands
 
@@ -83,8 +65,9 @@ This document lists each slash command and the primary agent(s) or skills it inv
 
 | Skill | Purpose | Entry point |
 |-------|---------|-------------|
-| [ecc-contribution-review](../skills/ecc-contribution-review/SKILL.md) | Prepare a review packet for an ECC skill contribution from current repository observations | Invoke the skill, then verify every imported claim and evidence reference independently. |
 | [osint-investigation](../skills/osint-investigation/SKILL.md) | Public-source investigation methodology: competing hypotheses, falsification, visual verification, and evidence tracking | Invoke the self-contained skill directly using available host capabilities. |
+| [okf-generate](../skills/okf-generate/SKILL.md) / [okf-consume](../skills/okf-consume/SKILL.md) | Write or answer from Open Knowledge Format bundles (Markdown plus YAML frontmatter) with provenance and trust checks | Invoke the skill; the scripts need Python 3.9+ and PyYAML. |
+| [dox](../skills/dox/SKILL.md) | Set up or maintain a DOX tree of AGENTS.md contracts in a project | Ask "Initialize DOX tree for this project now." in the target project. |
 
 ## How to use this map
 
