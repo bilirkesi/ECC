@@ -1,7 +1,7 @@
 {
   "coverage": {
-    "skills": 81,
-    "withTriggers": 20
+    "skills": 94,
+    "withTriggers": 21
   },
   "generatedAt": "2026-12-21T12:11:19.440Z",
   "id": "skill-triggers@1",
@@ -98,6 +98,12 @@
       "custom error class",
       "error codes",
       "config validation"
+    ],
+    "skill:evm-token-decimals": [
+      "token decimals",
+      "wei conversion",
+      "erc20 balance off",
+      "bridge token precision"
     ],
     "skill:git-workflow": [
       "merge vs rebase",
@@ -199,5 +205,5 @@
       "before creating a pr"
     ]
   },
-  "triggersDigest": "9fb77b9b2619d3497b39327d3e98356541bb10fd8a8e4a9fcf362f1fa980b45b"
+  "triggersDigest": "b6705b5401c24f2d7049bbf99651dc56c121fbcb16efaddbeef59cf2a90db456"
 }

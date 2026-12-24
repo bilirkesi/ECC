@@ -349,7 +349,7 @@ ECC удаляет только файлы, записанные в его insta
 /plugin list ecc@ecc
 ```
 
-**Готово.** Теперь у вас есть доступ к 30 агентам, 84 навыкам и 57 устаревшим совместимым заглушкам команд.
+**Готово.** Теперь у вас есть доступ к 30 агентам, 94 навыкам и 57 устаревшим совместимым заглушкам команд.
 
 ### Dashboard GUI
 
@@ -1339,7 +1339,7 @@ opencode
 |-------------|-------------|----------|--------|
 | Agents | PASS: 30 agents | PASS: 12 agents | **Claude Code впереди** |
 | Commands | PASS: 57 commands | PASS: 31 commands | **Claude Code впереди** |
-| Skills | PASS: 84 skills | PASS: 37 skills | **Claude Code впереди** |
+| Skills | PASS: 94 skills | PASS: 37 skills | **Claude Code впереди** |
 | Hooks | PASS: 8 event types | PASS: 11 events | **В OpenCode больше** |
 | Rules | PASS: 29 rules | PASS: 13 instructions | **Claude Code впереди** |
 | MCP Servers | PASS: 14 servers | PASS: Full | **Полный паритет** |
@@ -1444,7 +1444,7 @@ ECC — **первый плагин, который помогает макси�
 |-------------|-------------|------------|-----------|----------|
 | **Agents** | 30 | Shared (AGENTS.md) | Shared (AGENTS.md) | 12 |
 | **Commands** | 57 | Shared | Instruction-based | 31 |
-| **Skills** | 84 | Shared | 10 (native format) | 37 |
+| **Skills** | 94 | Shared | 10 (native format) | 37 |
 | **Hook Events** | 8 типов | 15 типов | Пока нет | 11 типов |
 | **Hook Scripts** | 20+ scripts | 16 scripts (DRY adapter) | N/A | Plugin hooks |
 | **Rules** | 34 (common + lang) | 34 (YAML frontmatter) | Instruction-based | 13 instructions |

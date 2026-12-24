@@ -28,6 +28,15 @@ const guardrails = [
       /approval checkpoint/i,
     ],
   },
+  {
+    path: 'skills/defi-amm-security/SKILL.md',
+    heading: '## Execution Safety',
+    requiredPatterns: [
+      /local audit examples/i,
+      /trusted checkout or disposable sandbox/i,
+      /private keys, seed phrases/i,
+    ],
+  },
 ];
 
 function test(name, fn) {

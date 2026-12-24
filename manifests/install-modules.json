@@ -403,9 +403,13 @@
       "kind": "skills",
       "description": "Security review and security-focused framework guidance.",
       "paths": [
+        "skills/defi-amm-security",
+        "skills/llm-trading-agent-security",
         "skills/mcp-dependency-review",
+        "skills/nodejs-keccak256",
         "skills/security-review",
         "skills/security-scan",
+        "skills/evm-token-decimals",
         "the-security-guide.md",
         "skills/gateguard",
         "skills/safety-guard"
@@ -499,6 +503,8 @@
       "description": "Connected-app operator workflows for setup audits, billing operations, program tracking, Google Workspace, and network optimization.",
       "paths": [
         "skills/cost-tracking",
+        "skills/customer-billing-ops",
+        "skills/finance-billing-ops",
         "skills/github-ops",
         "skills/issue-review",
         "skills/google-workspace-ops",
@@ -522,6 +528,37 @@
       ],
       "dependencies": [
         "platform-configs"
+      ],
+      "defaultInstall": false,
+      "cost": "medium",
+      "stability": "beta"
+    },
+    {
+      "id": "prediction-market-skills",
+      "kind": "skills",
+      "description": "Public, non-advisory prediction-market workflows and the consolidated read-only Ito baskets data skill with gated Ito API access.",
+      "paths": [
+        "skills/prediction-market-oracle-research",
+        "skills/prediction-market-risk-review"
+      ],
+      "targets": [
+        "claude",
+        "claude-project",
+        "cursor",
+        "antigravity",
+        "antigravity-home",
+        "codex",
+        "copilot",
+        "opencode",
+        "codebuddy",
+        "joycode",
+        "qwen",
+        "zed"
+      ],
+      "dependencies": [
+        "research-apis",
+        "business-content",
+        "security"
       ],
       "defaultInstall": false,
       "cost": "medium",
@@ -585,6 +622,8 @@
         "skills/prompt-optimizer",
         "skills/regex-vs-llm-structured-text",
         "skills/search-first",
+        "skills/agent-payment-x402",
+        "skills/roundhouse-x402",
         "skills/opensource-pipeline",
         "skills/orch-add-feature",
         "skills/orch-change-feature",

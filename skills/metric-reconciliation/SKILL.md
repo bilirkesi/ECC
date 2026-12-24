@@ -172,4 +172,5 @@ Run the same query shape on both sides with only the table and the six spec fiel
 ## Related Skills
 
 - `cost-tracking` for spend and token accounting
+- `finance-billing-ops` and `customer-billing-ops` for billing record ownership
 - `production-audit` and `verification-loop` for checkable evidence

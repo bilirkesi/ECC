@@ -137,7 +137,7 @@ cp -R rules/typescript ~/.claude/rules/ecc/  # اپنی زبان منتخب کر
 /plugin list ecc@ecc
 ```
 
-**بس!** آپ کو اب 30 agents، 84 skills، اور 57 legacy command shims تک رسائی حاصل ہے۔
+**بس!** آپ کو اب 30 agents، 94 skills، اور 57 legacy command shims تک رسائی حاصل ہے۔
 
 ### Dashboard GUI
 
